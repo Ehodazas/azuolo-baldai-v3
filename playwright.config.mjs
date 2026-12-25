@@ -11,10 +11,11 @@ export default defineConfig({
   testDir: './tests',
   timeout: 30_000,
   retries: 0,
+  workers: 1, // šis kompiuteris išsijungia, kai lygiagrečiai veikia kelios naršyklės
   forbidOnly: true,
   reporter: [['line']],
   outputDir: '.qa/test-results',
-  use: { baseURL, locale: 'lt-LT', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
+  use: { baseURL, locale: 'lt-LT', trace: 'off', screenshot: 'off' },
   projects: [
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },

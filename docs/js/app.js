@@ -40,7 +40,7 @@ export const thumb = i => `${ROOT}img/${i}-480.avif`;
 function sync() {
   const n = memory.length;
   $$('[data-count]').forEach(e => { e.textContent = n; e.classList.toggle('has', n > 0); });
-  const my = $('.hd-my'); if (my) my.setAttribute('aria-label', `Mano projektas, ${n} ${plural(n, 'elementas', 'elementai', 'elementų')}`);
+  const w = $('[data-count-w]'); if (w) w.textContent = ` ${plural(n, 'elementas', 'elementai', 'elementų')}`;
   $$('[data-add]').forEach(b => { const on = memory.includes(b.dataset.add); b.setAttribute('aria-pressed', on); const l = $('[data-label]', b); if (l) l.textContent = on ? 'Įsiminta' : 'Įsiminti'; });
   document.dispatchEvent(new CustomEvent('ab:projektas'));
 }

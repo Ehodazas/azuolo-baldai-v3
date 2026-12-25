@@ -9,7 +9,7 @@ const IMG = JSON.parse(readFileSync('src/images.json', 'utf8'));
 const V = Date.now().toString(36);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cat = id => CATEGORIES.find(c => c.id === id);
-const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
+const lc = s => (/^\p{Lu}{2}/u.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 
 /* ---------- Bendros dalys ---------- */
 function pic(r, name, alt, { sizes = '100vw', pos = '', lazy = true, high = false, cls = '', attrs = '' } = {}) {
@@ -49,7 +49,7 @@ ${scripts.map(s => `<script type="module" src="${r}js/${s}?v=${V}"></script>`).j
 <header class="hd">
   <a class="logo" href="${r}index.html" aria-label="Ąžuolo Baldai, pradžia">${mark}<span>Ąžuolo Baldai</span></a>
   <nav class="hd-nav" aria-label="Pagrindinis meniu">${NAV.map(link).join('')}</nav>
-  <a class="hd-my" href="${r}mano-projektas.html"${here === 'mano-projektas.html' ? ' aria-current="page"' : ''}><span class="hd-my-t">Mano projektas</span><span class="cnt" data-count>0</span></a>
+  <a class="hd-my" href="${r}mano-projektas.html"${here === 'mano-projektas.html' ? ' aria-current="page"' : ''}><span class="hd-my-t">Mano projektas</span><span class="cnt" data-count>0</span><span class="vh" data-count-w> elementų</span></a>
   <a class="btn btn-s hd-cta" href="${r}uzklausa.html">Pateikti užklausą</a>
   <button class="hd-menu" type="button" aria-haspopup="dialog" data-menu-open>Meniu</button>
 </header>
