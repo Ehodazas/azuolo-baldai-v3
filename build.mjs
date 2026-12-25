@@ -81,7 +81,7 @@ ${typeof body === 'function' ? body(r) : body}
 
 const priceRows = rows => `<dl class="prices">${rows.map(([n, d, p]) => `<div><dt>${esc(n)}<span>${esc(d)}</span></dt><dd>${p.replace(/ /g, '\u00a0').replace('nuo\u00a0', 'nuo ')}</dd></div>`).join('')}</dl>`;
 const priceNote = '<p class="note"><strong>Pavyzdinės kainos.</strong> Jos rodo, kaip veiktų kainoraštis. Tikras kainas turi patvirtinti dirbtuvė.</p>';
-const card = (r, p, sizes, cls = '', first = false) => { const [img, alt, pos] = p.images[0]; return `<article class="pc ${cls}" data-cat="${p.cat}"><a class="pc-a" href="${r}projektai/${p.slug}.html" data-vt><span class="pc-i">${pic(r, img, alt, { sizes, pos, lazy: !first, high: first })}</span><h3>${esc(p.title)}</h3></a><p>${esc(cat(p.cat).nav)}. ${esc(p.materials)}</p>${saveBtn('projektas:' + p.slug, p.title)}</article>`; };
+const card = (r, p, sizes, cls = '', first = 0) => { const [img, alt, pos] = p.images[0]; return `<article class="pc ${cls}" data-cat="${p.cat}"><a class="pc-a" href="${r}projektai/${p.slug}.html" data-vt><span class="pc-i">${pic(r, img, alt, { sizes, pos, lazy: !first, high: first === 1 })}</span><h3>${esc(p.title)}</h3></a><p>${esc(cat(p.cat).nav)}. ${esc(p.materials)}</p>${saveBtn('projektas:' + p.slug, p.title)}</article>`; };
 
 const pages = [];
 /* ---------- Pradžia ---------- */
@@ -146,7 +146,7 @@ function IMG_ALT(c) { const p = PROJECTS.find(p => p.images.some(i => i[0] === c
 pages.push(page({
   path: 'baldai.html', title: 'Baldai pagal užsakymą: stalai, virtuvės, spintos | Ąžuolo Baldai', desc: 'Kokius baldus gaminame pagal individualius matmenis ir ką verta žinoti prieš užsakant stalą, virtuvę, spintą, lentyną ar lovą.',
   body: r => `<div class="ph"><h1>Ką gaminame</h1><p>Penkios baldų grupės. Kiekvienoje rasite, ką verta išmatuoti, kas lemia kainą ir kokių klaidų išvengti.</p></div>
-<ul class="cats">${CATEGORIES.map(c => `<li class="cat-r"><a href="baldai/${c.id}.html"><span class="cat-i">${pic(r, c.hero, IMG_ALT(c), { sizes: '(min-width: 900px) 40vw, 100vw', pos: c.pos })}</span><span class="cat-t"><strong>${c.nav}</strong><span>${esc(c.lead)}</span></span></a></li>`).join('')}</ul>${illus}` }));
+<ul class="cats">${CATEGORIES.map((c, i) => `<li class="cat-r"><a href="baldai/${c.id}.html"><span class="cat-i">${pic(r, c.hero, IMG_ALT(c), { sizes: '(min-width: 900px) 40vw, 100vw', pos: c.pos, lazy: i > 1, high: !i })}</span><span class="cat-t"><strong>${c.nav}</strong><span>${esc(c.lead)}</span></span></a></li>`).join('')}</ul>${illus}` }));
 for (const c of CATEGORIES) {
   const ps = PROJECTS.filter(p => p.cat === c.id); const imgs = ps[0].images;
   pages.push(page({
@@ -166,7 +166,7 @@ pages.push(page({
 <div class="flt" role="group" aria-label="Filtruoti pagal baldą" data-filter><button type="button" data-f="" aria-pressed="true">Visi</button>${CATEGORIES.map(c => `<button type="button" data-f="${c.id}" aria-pressed="false">${c.nav}</button>`).join('')}</div>
 <p class="vh" role="status" data-filter-status></p>
 <h2 class="vh">Pavyzdžių sąrašas</h2>
-<div class="gal" data-gallery>${PROJECTS.map((p, i) => card(r, p, '(min-width: 900px) 50vw, 100vw', 'g-' + p.span, !i)).join('\n')}</div>` }));
+<div class="gal" data-gallery>${PROJECTS.map((p, i) => card(r, p, '(min-width: 900px) 50vw, 100vw', 'g-' + p.span, i < 2 ? i + 1 : 0)).join('\n')}</div>` }));
 PROJECTS.forEach((p, i) => {
   const next = PROJECTS[(i + 1) % PROJECTS.length]; const c = cat(p.cat); const [im, alt, pos] = p.images[0]; const wide = IMG[im].w > IMG[im].h;
   const zoom = (r, [n, a, o], j, sizes, first) => `<button class="zm" type="button" data-zoom="${j}" aria-label="Padidinti nuotrauką: ${esc(a)}">${pic(r, n, a, { sizes, pos: o, lazy: !first, high: first })}</button>`;
@@ -239,12 +239,12 @@ const stepPics = { 1: ['dirbtuve-matavimas', 'Meistras rulete matuoja faneros de
 pages.push(page({
   path: 'procesas.html', title: 'Kaip gaminami baldai pagal užsakymą | Ąžuolo Baldai', desc: 'Penki etapai nuo pirmos nuotraukos iki sumontuoto baldo ir ką kiekviename iš jų turite padaryti jūs.',
   body: r => `<div class="ph"><h1>Kaip dirbame</h1><p>Penki etapai. Prie kiekvieno parašyta, ko reikia iš jūsų.</p></div>
-<ol class="stp">${STEPS.map(([t, d, y], i) => `<li${stepPics[i] ? ' class="has-i"' : ''}><div><h2>${t}</h2><p>${d}</p><p class="you">${y}</p></div>${stepPics[i] ? pic(r, stepPics[i][0], stepPics[i][1], { sizes: '(min-width: 900px) 50vw, 100vw' }) : ''}</li>`).join('')}</ol>
+<ol class="stp">${STEPS.map(([t, d, y], i) => `<li${stepPics[i] ? ' class="has-i"' : ''}><div><h2>${t}</h2><p>${d}</p><p class="you">${y}</p></div>${stepPics[i] ? pic(r, stepPics[i][0], stepPics[i][1], { sizes: '(min-width: 900px) 40vw, 100vw', lazy: i > 1, high: i === 1 }) : ''}</li>`).join('')}</ol>
 <section class="sec facts" aria-labelledby="pa-h"><h2 id="pa-h">Ką paruošti prieš pirmą pokalbį</h2><dl><div><dt>Nuotrauka</dt><dd>Visos sienos ar kambario vaizdas, ne tik kampas, kuriame stovės baldas.</dd></div><div><dt>Apytiksliai matmenys</dt><dd>Plotis, aukštis ir gylis. Kelių centimetrų paklaida pradžioje nesvarbi.</dd></div><div><dt>Pavyzdys</dt><dd>Nuotrauka baldo, kuris patinka. Naudinga parašyti ir kas jame nepatinka.</dd></div><div><dt>Terminas</dt><dd>Jei laukia remontas ar kraustymasis, pasakykite datą. Gamybos terminą dirbtuvė patvirtina kartu su sąmata.</dd></div></dl></section>${illus}` }));
 pages.push(page({
   path: 'prieziura.html', title: 'Medinių baldų priežiūra: alyva ir lakas | Ąžuolo Baldai', desc: 'Kaip valyti ir atnaujinti alyvuotus bei lakuotus medinius baldus, kokios drėgmės reikia medienai ir ko vengti.',
   body: r => `<div class="ph"><h1>Baldų priežiūra</h1><p>Pirmiausia sužinokite, kuo padengtas baldas. Užlašinkite lašą vandens nematomoje vietoje: ant lako jis lieka, į alyvuotą medieną po kelių minučių pradeda gertis.</p></div>
-<div class="car">${['alyva', 'lakas'].map(k => `<section><h2>${k === 'alyva' ? 'Alyvuota mediena' : 'Lakuota mediena'}</h2><ul>${CARE[k].map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('')}<div class="car-i">${pic(r, 'detale-kregzdes', 'Saulės apšviestas medinio baldo kampas su kregždės uodegos sujungimu', { sizes: '100vw', pos: '50% 40%' })}</div></div>
+<div class="car">${['alyva', 'lakas'].map(k => `<section><h2>${k === 'alyva' ? 'Alyvuota mediena' : 'Lakuota mediena'}</h2><ul>${CARE[k].map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('')}<div class="car-i">${pic(r, 'detale-kregzdes', 'Saulės apšviestas medinio baldo kampas su kregždės uodegos sujungimu', { sizes: '100vw', pos: '50% 40%', lazy: false, high: true })}</div></div>
 <section class="sec facts" aria-labelledby="be-h"><h2 id="be-h">Galioja visiems mediniams baldams</h2><dl>${CARE.bendra.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section>` }));
 
 /* ---------- Mano projektas, užklausa, kontaktai ---------- */

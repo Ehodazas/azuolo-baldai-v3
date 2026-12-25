@@ -9,6 +9,7 @@ const baseURL = process.env.BASE_URL || new URL(cfg.basePath || '/', `http://127
 
 export default defineConfig({
   testDir: './tests',
+  testMatch: '**/*.spec.mjs',
   timeout: 30_000,
   retries: 0,
   workers: 1, // šis kompiuteris išsijungia, kai lygiagrečiai veikia kelios naršyklės
