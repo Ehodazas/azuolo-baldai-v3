@@ -19,7 +19,7 @@ export const CATEGORIES = [
       ['Vietos žmogui', 'Patogiai valgant vienam žmogui reikia apie 60 cm stalo krašto. Prie 180 cm stalo su kojomis kampuose patogiai telpa šeši.'],
       ['Tarpas iki sienos', 'Kad būtų galima atitraukti kėdę ir praeiti, nuo stalo krašto iki sienos palikite bent 80–90 cm.'],
       ['Medienos judėjimas', 'Masyvo stalviršis per metus šiek tiek plečiasi ir traukiasi į plotį. Todėl prie rėmo jis tvirtinamas taip, kad galėtų judėti.'],
-      ['Aukštis', 'Įprastas valgomojo stalo aukštis yra 74–76 cm. Jei kėdes jau turite, išmatuokite jų porankius.'],
+      ['Aukštis', 'Įprastas valgomojo stalo aukštis yra 74–76 cm. Jei kėdes jau turite, išmatuokite porankių aukštį.'],
     ],
     prices: [
       ['Valgomojo stalas, ąžuolas, 180 × 90 cm', 'Medinės kojos, alyva', 'nuo 1 350 €'],
@@ -118,7 +118,7 @@ export const PROJECTS = [
   {
     slug: 'virtuve-su-sala', cat: 'virtuves', title: 'Virtuvė su sala ir šviesiais fasadais',
     images: [['virtuve-a1', 'Virtuvė su šviesiais medžio rašto fasadais, juodu salos stalviršiu ir apšviestu cokoliu', '50% 60%'], ['virtuve-a2', 'Ta pati virtuvė nuo salos pusės: platus langas ir apatinės spintelės po juo', '50% 60%']],
-    lead: 'Lygūs fasadai be rėmų, todėl visą darbą atlieka medžio raštas. Po langu – tik apatinės spintelės, kad šviesa pasiektų salą.',
+    lead: 'Lygūs fasadai be rėmų, todėl vaizdą kuria medžio raštas. Po langu – tik apatinės spintelės, kad šviesa pasiektų salą.',
     purpose: 'Šeimos virtuvė, sujungta su valgomuoju',
     materials: 'Lukštuoti arba medžio rašto fasadai, akmens tipo stalviršiai',
     build: [['Fasadai', 'Raštas parenkamas vertikaliai per visą aukštį: stalčių ir durelių rievės susieina.'], ['Cokolis', 'Įgilintas, su šviesos juosta. Maitinimo vietą reikia numatyti dar prieš grindų klojimą.'], ['Sala', 'Dviejų pusių: iš vienos – indaplovė ir stalčiai, iš kitos – vieta kėdėms.']],
@@ -138,7 +138,7 @@ export const PROJECTS = [
   {
     slug: 'spinta-ilgomis-rankenomis', cat: 'spintos', title: 'Spinta su ilgomis rankenomis',
     images: [['spinta-a1', 'Šviesi spinta iki lubų su vertikaliu medžio raštu ir plonomis juodomis rankenomis', '60% 55%']],
-    lead: 'Šeši lygūs fasadai ir trys ilgos juodos linijos. Rankena – vienintelė detalė, todėl ji parenkama pirmiausia.',
+    lead: 'Lygūs fasadai ir ilgos juodos rankenos. Kitų detalių nėra, todėl rankena parenkama pirmiausia.',
     purpose: 'Miegamasis arba koridorius su viena laisva siena',
     materials: 'Lukštuota arba medžio rašto plokštė, metalinės rankenos',
     build: [['Fasadai', 'Aukšti fasadai be horizontalių sandūrų. Kad nesikraipytų, į juos montuojami ištiesinimo profiliai.'], ['Vyriai', 'Aukštoms durims reikia 4–5 vyrių kiekvienai. Tikslus skaičius priklauso nuo svorio.'], ['Viršus', 'Tarp spintos ir lubų karnizo paliekamas tarpas arba derinamoji juosta.']],
@@ -168,7 +168,7 @@ export const PROJECTS = [
   {
     slug: 'lova-azuolo-remu', cat: 'lovos', title: 'Lova mediniu rėmu ir apvali spintelė',
     images: [['lova-a1', 'Lova šviesios medienos rėmu, šalia – apvali medinė naktinė spintelė', '50% 60%']],
-    lead: 'Paprastas rėmas su žemu galvūgaliu. Kojūgalio rėmas atviras, todėl lova atrodo lengva ir po ja lengva išsiurbti.',
+    lead: 'Paprastas rėmas su žemu galvūgaliu. Kojūgalis atviras, todėl lova atrodo lengva, o po ja nesunku išsiurbti.',
     purpose: 'Miegamasis, kuriame lova stovi viduryje',
     materials: 'Medienos masyvas, alyva',
     build: [['Rėmas', 'Šoninės lentos prie kojų tvirtinamos išardomomis jungtimis.'], ['Galvūgalis', 'Lentos sujungtos taip, kad galėtų plėstis, nesugadindamos rėmo.'], ['Naktinė spintelė', 'Apvalus stalviršis ir lenkta atrama. Aukštis derinamas prie čiužinio.']],
@@ -178,7 +178,7 @@ export const PROJECTS = [
   {
     slug: 'drabuzine', cat: 'spintos', title: 'Drabužinė su suolais',
     images: [['drabuzine-a1', 'Siaura drabužinė: iš abiejų pusių strypai su drabužiais, apačioje suolai, viršuje šviesos juostos', '50% 60%']],
-    lead: 'Siauras kambarys, kuriame abi sienos dirba. Dvi strypų eilės, viršuje dėžės, apačioje – suolai, ant kurių galima atsisėsti apsiauti batus.',
+    lead: 'Siauras kambarys, kuriame išnaudotos abi sienos. Dvi strypų eilės, viršuje dėžės, apačioje – suolai, ant kurių galima atsisėsti apsiauti batus.',
     purpose: 'Atskiras kambarys arba pertvara atitverta miegamojo dalis',
     materials: 'Lukštuota plokštė, metalo rėmas, šviesos profiliai',
     build: [['Rėmas', 'Tamsus metalo karkasas laiko strypus ir lentynas, todėl nereikia šoninių sienelių.'], ['Suolas', 'Kartu yra ir stalčius batams ar patalynei.'], ['Šviesa', 'Juosta įleista į lentynos priekį ir šviečia į drabužius, o ne į akis.']],
@@ -240,6 +240,6 @@ export const FACTORS = [
 
 export const CARE = {
   alyva: ['Valykite drėgna, gerai išgręžta šluoste, tada nusausinkite.', 'Išsiliejusį vyną, kavą ar aliejų nuvalykite iš karto.', 'Kai paviršius atrodo sausas ir lašas nebesilaiko, patepkite priežiūros alyva. Dažniausiai to reikia kartą ar du per metus, o prie plautuvės dažniau.', 'Nedidelį įbrėžimą pašlifuokite smulkiu popieriumi išilgai rievių ir patepkite.'],
-  lakas: ['Valykite drėgna šluoste su švelniu valikliu, be abrazyvo.', 'Karštus puodus dėkite ant padėklo: nuo karščio lake lieka baltos dėmės.', 'Nenaudokite tirpiklių ir melamino kempinių, nes jos matina paviršių.', 'Jei lakas įbrėžtas iki medienos, vietą nusausinkite ir pasitarkite su dirbtuve.'],
+  lakas: ['Valykite drėgna šluoste su švelniu valikliu, be abrazyvo.', 'Karštus puodus dėkite ant padėklo: nuo karščio lake lieka baltos dėmės.', 'Nenaudokite tirpiklių ir melamino kempinių, nes jos braižo paviršių.', 'Jei lakas įbrėžtas iki medienos, vietą nusausinkite ir pasitarkite su dirbtuve.'],
   bendra: [['Drėgmė', 'Palaikykite 40–60 % patalpos drėgmę. Šildymo sezonu per sausame ore mediena traukiasi, gali atsirasti plyšelių.'], ['Saulė', 'Mediena nuo šviesos keičia toną. Pirmaisiais mėnesiais kartais perstumkite ant stalo gulinčius daiktus, kad neliktų jų žymių.'], ['Šiluma', 'Masyvo nestatykite prie pat radiatoriaus ar židinio.'], ['Vyriai ir bėgeliai', 'Durelės po kelių mėnesių gali šiek tiek nusileisti. Tai sureguliuojama atsuktuvu.']],
 };
