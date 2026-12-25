@@ -59,7 +59,7 @@ node scripts/lh.mjs http://127.0.0.1:4173/   # Lighthouse
 | Skaičiavimų testai | 8 iš 8; kaina sutampa su V1 formule visose stačiakampėse kombinacijose |
 | axe (WCAG 2.2 AA) | 0 pažeidimų 26 puslapiuose, kompiuteryje ir telefone |
 | Pločiai 320, 375, 390, 768, 1024, 1440, 1920 px | Horizontalaus perpildymo nėra (10 puslapių; 320 px – visi 26) |
-| Lighthouse telefone, pradžia | 100 / 100 / 100 / 100; LCP 1,7 s, CLS 0, TBT 30 ms |
+| Lighthouse telefone, pradžia | 98–100 / 100 / 100 / 100 (dvi eigos); LCP 1,7 s, CLS 0, TBT 30–150 ms |
 | Lighthouse telefone, kiti 4 puslapiai | Našumas 99–100, prieinamumas 100, LCP 0,9–2,1 s |
 | Reakcija į paspaudimą, 4× lėtesnis procesorius | 64–136 ms (laboratorinis INP pakaitalas) |
 
