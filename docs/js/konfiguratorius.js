@@ -6,7 +6,7 @@ let editing = store.has('stalas:' + T.encode(cfg)) ? 'stalas:' + T.encode(cfg) :
 let geo = { l: cfg.l, w: cfg.w, r: T.radii(cfg) }, raf = 0, lastWood = cfg.wood, lastRect = cfg.shape === 'apvalus' ? 180 : cfg.l;
 const paint = (g, prevWood) => {
 plan.innerHTML = `<title id="pl-t">Stalas iš viršaus: ${T.describe(cfg)}</title>` + T.planSVG(cfg, g, { img: (prevWood ? topImage(prevWood) : '') + topImage(cfg.wood, prevWood ? ' class="nw"' : '') }) + `<g class="dim">${T.dimsSVG(cfg, g)}</g>`;
-side.style.setProperty('--wt', TONE[cfg.wood]); side.innerHTML = '<title id="sd-t">Stalas iš šono, aukštis 75 cm</title>' + T.sideSVG(cfg, g);
+side.style.setProperty('--wt', TONE[cfg.wood]); side.innerHTML = '<title id="sd-t">Stalas iš šono, aukštis 75 cm</title>' + T.sideSVG(cfg, g); const m = $('[data-side-m]'); m.style.setProperty('--wt', TONE[cfg.wood]); m.innerHTML = T.sideSVG(cfg, g);
 };
 const draw = instant => {
 cancelAnimationFrame(raf); const to = { l: cfg.l, w: cfg.w, r: T.radii(cfg) }; const from = geo; const wood = lastWood !== cfg.wood ? lastWood : null; lastWood = cfg.wood;
@@ -40,7 +40,7 @@ if (p.legs) rows.push(['Metaliniai rėmai', p.legs]); if (p.finish) rows.push(['
 $('[data-parts]').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${T.eur(Math.round(b))}</dd></div>`).join('') + `<div><dt>Iš viso, suapvalinta</dt><dd>${T.eur(p.total)}</dd></div>`;
 $('[data-cfg-ask]').href = `uzklausa.html?stalas=${code}`; history.replaceState(null, '', '#' + code);
 const key = 'stalas:' + code, b = $('[data-cfg-save]'); b.textContent = store.has(key) ? 'Įsiminta' : editing && store.has(editing) ? 'Išsaugoti pakeitimus' : 'Į mano projektą';
-clearTimeout(live); live = setTimeout(() => { $('[data-cfg-live]').textContent = `${T.describe(cfg)}. Pavyzdinė kaina ${T.eur(p.total)}.`; }, 700);
+clearTimeout(live); live = setTimeout(() => { $('[data-cfg-live]').textContent = `${T.describe(cfg)}. Telpa apie ${n}. Pavyzdinė kaina ${T.eur(p.total)}.`; }, 700);
 };
 form.addEventListener('input', e => {
 if (e.target.id === 'k-l' || e.target.id === 'k-w') { room(); return; }

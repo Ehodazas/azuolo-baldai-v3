@@ -27,7 +27,7 @@ const line = k => { const i = info(k); const kind = { stalas: 'Konfigūracija', 
 const summary = () => { const l = keys(); box.innerHTML = l.length ? `<div class="sum-b"><h2>Pridėsime prie užklausos</h2><ul>${l.map(k => `<li><label class="ck"><input type="checkbox" data-k="${esc(k)}"${off.has(k) ? '' : ' checked'}><span>${esc(line(k))}</span></label></li>`).join('')}</ul></div>` : ''; };
 box.addEventListener('change', e => { const k = e.target.dataset.k; if (k) e.target.checked ? off.delete(k) : off.add(k); });
 document.addEventListener('ab:projektas', summary); summary();
-const chosen = () => keys().filter(k => !off.has(k)).map(line);
+const sent = () => keys().filter(k => !off.has(k)); const chosen = () => sent().map(line);
 
 /* ---- Tikrinimas ---- */
 const err = (id, msg) => { const w = $(`[data-f="${id}"]`), e = $(`#${id}-e`), i = $(`#${id}`); w.classList.toggle('is-err', !!msg); e.textContent = msg || ''; e.hidden = !msg; if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); const d = new Set((i.getAttribute('aria-describedby') || '').split(' ').filter(Boolean)); msg ? d.add(`${id}-e`) : d.delete(`${id}-e`); d.size ? i.setAttribute('aria-describedby', [...d].join(' ')) : i.removeAttribute('aria-describedby'); return msg ? i : null; };
@@ -54,7 +54,7 @@ form.addEventListener('submit', async e => {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45000);
   try {
     const r = await fetch(CFG.formEndpoint, { method: 'POST', body: data, signal: ctl.signal, headers: { Accept: 'application/json' } }); const b = await r.json().catch(() => null);
-    if (r.ok && b?.ok === true) { form.reset(); subs(); files(); extra = null; store.clear(); say('<p><strong>Užklausą išsiuntėme.</strong> Atsakysime jūsų nurodytu telefonu arba el. paštu.</p>', true); return; }
+    if (r.ok && b?.ok === true) { form.reset(); subs(); files(); const done = sent(); extra = null; store.removeAll(done); say('<p><strong>Užklausą išsiuntėme.</strong> Atsakysime jūsų nurodytu telefonu arba el. paštu.</p>', true); return; }
     let first; if (b?.errors) for (const [k, v] of Object.entries(b.errors)) if ($(`#${k}-e`)) first = err(k, String(v)) && (first || $(`#${k}`));
     const why = r.status === 429 ? 'Per trumpą laiką išsiųsta per daug užklausų. Pabandykite po kelių minučių.' : b?.error || 'Serveris užklausos nepriėmė.';
     say(`<p><strong>Išsiųsti nepavyko.</strong> ${esc(why)} Įvesti duomenys liko formoje.</p>${copy}`); first?.focus();

@@ -25,7 +25,7 @@
 | Kainoraštis | Pateiktas kaip tikras | Tik kainos veiksniai | **Sujungta:** V1 eilutės su žyma „Pavyzdinės kainos“ + V2 veiksniai |
 | Projektai | 8 „mūsų darbai“ su nuotraukomis iš interneto | Idėjų galerija | **Perkurta:** 9 „projektų pavyzdžiai“ su konstrukcija; aiškiai pasakyta, kad tai ne atlikti darbai |
 | Medienos palyginimas | 2 tekstūros iš interjero nuotraukų | Rūšių kortelės, imituotas lako blizgesys | **Sujungta:** dvi didelės pusės greta; lako imitacija pašalinta |
-| Masyvas / lukštas / MDF | Nepaaiškinta | Nepaaiškinta | **Nauja:** 5 plokščių pjūvių schemos |
+| Masyvas / faneruota plokštė / fanera / MDF | Nepaaiškinta | Nepaaiškinta | **Nauja:** 5 plokščių pjūvių schemos |
 | Krepšelis, mėgstami | Krepšelis su kainomis + mėgstami | Užklausos krepšelis + mėgstami | **Sujungta** į „Mano projektą“ |
 | Paskyra | Langas be serverio | Pašalinta | Pašalinta |
 | Paieška | Yra | Yra | Pašalinta: 5 grupės ir 9 pavyzdžiai telpa meniu ir filtre |

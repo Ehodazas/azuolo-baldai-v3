@@ -62,7 +62,7 @@ export const CATEGORIES = [
     ],
     prices: [
       ['Spinta stumdomomis durimis', 'Iki lubų', 'nuo 720 €/m'],
-      ['Įmontuota spinta varstomomis durimis', 'Lukštuoti arba dažyti fasadai', 'nuo 890 €/m'],
+      ['Įmontuota spinta varstomomis durimis', 'Faneruoti arba dažyti fasadai', 'nuo 890 €/m'],
       ['Drabužinė be durų', 'Strypai, lentynos, stalčiai', 'nuo 1 200 €'],
       ['Prieškambario baldai', 'Batams, paltams ir sėdimoji vieta', 'nuo 780 €'],
     ],
@@ -79,6 +79,7 @@ export const CATEGORIES = [
       ['Tvirtinimas', 'Aukštas baldas turi būti tvirtinamas prie sienos. Tvirtinimo būdas priklauso nuo to, ar siena mūrinė, ar iš gipso kartono.'],
     ],
     prices: [
+      ['Lentyna, knygų siena ar TV baldas', 'Priklauso nuo pločio, aukščio ir uždarų dalių', 'pagal sąmatą'],
       ['Komoda', '4–6 stalčiai', 'nuo 890 €'],
       ['Kavos staliukas prie komplekto', 'Ta pati mediena ir apdaila', 'nuo 420 €'],
     ],
@@ -111,8 +112,8 @@ export const PROJECTS = [
     lead: 'Kasdien – stalas keturiems ar šešiems, per šventes – ilgesnis. Stalviršio sandūra lieka matoma, todėl ją verta suplanuoti kaip piešinio dalį.',
     purpose: 'Valgomasis, kuriame svečiai būna kelis kartus per metus',
     materials: 'Medienos masyvas, minkštos sėdynės',
-    build: [['Stalviršis', 'Dvi dalys su vidiniu praplatinimu. Rievės abiejose dalyse eina ta pačia kryptimi, kad ištrauktas stalas atrodytų vientisas.'], ['Kojos', 'Kvadratinės, sujungtos su rėmu dygiu ir lizdu. Kampuose jos neatima vietos sėdintiems šonuose.'], ['Kraštas', 'Nuožulniai nupjauta apatinė briauna: stalviršis atrodo plonesnis, nors medienos storis nesumažintas.']],
-    check: 'Ištraukto stalo ilgį, tarpą iki komodos ir tai, kur laikysite praplatinimo dalį.',
+    build: [['Stalviršis', 'Dvi dalys, tarp kurių įdedama pailginimo plokštė. Rievės abiejose dalyse eina ta pačia kryptimi, kad ištrauktas stalas atrodytų vientisas.'], ['Kojos', 'Kvadratinės, sujungtos su rėmu dygiu ir lizdu. Kampuose jos neatima vietos sėdintiems šonuose.'], ['Kraštas', 'Nuožulniai nupjauta apatinė briauna: stalviršis atrodo plonesnis, nors medienos storis nesumažintas.']],
+    check: 'Ištraukto stalo ilgį, tarpą iki komodos ir tai, kur laikysite pailginimo plokštę.',
     span: 'a',
   },
   {
@@ -120,7 +121,7 @@ export const PROJECTS = [
     images: [['virtuve-a1', 'Virtuvė su šviesiais medžio rašto fasadais, juodu salos stalviršiu ir apšviestu cokoliu', '50% 60%'], ['virtuve-a2', 'Ta pati virtuvė nuo salos pusės: platus langas ir apatinės spintelės po juo', '50% 60%']],
     lead: 'Lygūs fasadai be rėmų, todėl vaizdą kuria medžio raštas. Po langu – tik apatinės spintelės, kad šviesa pasiektų salą.',
     purpose: 'Šeimos virtuvė, sujungta su valgomuoju',
-    materials: 'Lukštuoti arba medžio rašto fasadai, akmens tipo stalviršiai',
+    materials: 'Faneruoti arba medžio rašto fasadai, akmens tipo stalviršiai',
     build: [['Fasadai', 'Raštas parenkamas vertikaliai per visą aukštį: stalčių ir durelių rievės susieina.'], ['Cokolis', 'Įgilintas, su šviesos juosta. Maitinimo vietą reikia numatyti dar prieš grindų klojimą.'], ['Sala', 'Dviejų pusių: iš vienos – indaplovė ir stalčiai, iš kitos – vieta kėdėms.']],
     check: 'Langų palangių aukštį, gartraukio išvadą, elektros ir vandens taškus salai.',
     span: 'b',
@@ -130,7 +131,7 @@ export const PROJECTS = [
     images: [['lentyna-a1', 'Į sieną įleista arkinė lentyna su medienos nugarėle, apačioje – šviesiai pilkos spintelės', '50% 45%']],
     lead: 'Viršuje – atviros lentynos, apačioje – durelės tam, ko nenorite matyti. Arka įleista į sieną, todėl baldas neužima kambario gylio.',
     purpose: 'Svetainė ar valgomasis, kai norisi vienos ryškios vietos',
-    materials: 'Lukštuota nugarėlė ir lentynos, dažyto MDF durelės',
+    materials: 'Faneruota nugarėlė ir lentynos, dažyto MDF durelės',
     build: [['Arka', 'Išorinis lankas pjaunamas pagal šabloną, nuimtą nuo tikros nišos, nes tinkuotas lankas retai būna tikslus.'], ['Vidurinė atrama', 'Dalija lentynas pusiau: jos gali būti plonesnės ir nelinksta.'], ['Du paviršiai', 'Mediena viduje, dažytas MDF išorėje. Durelės dažomos tuo pačiu tonu kaip siena.']],
     check: 'Nišos gylį, sienos konstrukciją ir maitinimą šviestuvui.',
     span: 'c',
@@ -140,7 +141,7 @@ export const PROJECTS = [
     images: [['spinta-a1', 'Šviesi spinta iki lubų su vertikaliu medžio raštu ir plonomis juodomis rankenomis', '60% 55%']],
     lead: 'Lygūs fasadai ir ilgos juodos rankenos. Kitų detalių nėra, todėl rankena parenkama pirmiausia.',
     purpose: 'Miegamasis arba koridorius su viena laisva siena',
-    materials: 'Lukštuota arba medžio rašto plokštė, metalinės rankenos',
+    materials: 'Faneruota arba medžio rašto plokštė, metalinės rankenos',
     build: [['Fasadai', 'Aukšti fasadai be horizontalių sandūrų. Kad nesikraipytų, į juos montuojami ištiesinimo profiliai.'], ['Vyriai', 'Aukštoms durims reikia 4–5 vyrių kiekvienai. Tikslus skaičius priklauso nuo svorio.'], ['Viršus', 'Tarp spintos ir lubų karnizo paliekamas tarpas arba derinamoji juosta.']],
     check: 'Lubų aukštį trijose vietose, karnizo išsikišimą ir grindų nuolydį.',
     span: 'd',
@@ -180,7 +181,7 @@ export const PROJECTS = [
     images: [['drabuzine-a1', 'Siaura drabužinė: iš abiejų pusių strypai su drabužiais, apačioje suolai, viršuje šviesos juostos', '50% 60%']],
     lead: 'Siauras kambarys, kuriame išnaudotos abi sienos. Dvi strypų eilės, viršuje dėžės, apačioje – suolai, ant kurių galima atsisėsti apsiauti batus.',
     purpose: 'Atskiras kambarys arba pertvara atitverta miegamojo dalis',
-    materials: 'Lukštuota plokštė, metalo rėmas, šviesos profiliai',
+    materials: 'Faneruota plokštė, metalo rėmas, šviesos profiliai',
     build: [['Rėmas', 'Tamsus metalo karkasas laiko strypus ir lentynas, todėl nereikia šoninių sienelių.'], ['Suolas', 'Kartu yra ir stalčius batams ar patalynei.'], ['Šviesa', 'Juosta įleista į lentynos priekį ir šviečia į drabužius, o ne į akis.']],
     check: 'Praėjimo plotį: tarp suolų turi likti bent 80–90 cm.',
     span: 'h',
@@ -206,7 +207,7 @@ export const WOODS = [
   { id: 'riesutmedis', name: 'Riešutmedis', gen: 'riešutmedžio', k: 1.45, tone: '#6d4630', img: 'mediena-riesutmedis',
     look: 'Tamsiai rudas, raštas netolygus, kartais su violetiniu atspalviu.', work: 'Vidutinio kietumo, lengvai apdirbamas. Tinka stalviršiams ir fasadams.', mind: 'Laikui bėgant ne tamsėja, o šviesėja.' },
   { id: 'berzas', name: 'Beržas', gen: 'beržo', k: 0.7, tone: '#d9bd94', img: 'mediena-berzas',
-    look: 'Lygus ir šviesus, rievės vos matomos.', work: 'Vidutinio kietumo. Tinka dažymui, stalčiams, lentynoms, faneruotei.', mind: 'Minkštesnis už ąžuolą, todėl ant stalviršio greičiau atsiranda įlenkimų.' },
+    look: 'Lygus ir šviesus, rievės vos matomos.', work: 'Vidutinio kietumo. Tinka dažymui, stalčiams, lentynoms, fanerai.', mind: 'Minkštesnis už ąžuolą, todėl ant stalviršio greičiau atsiranda įlenkimų.' },
 ];
 
 export const FINISHES = [
@@ -216,8 +217,8 @@ export const FINISHES = [
 
 export const BOARDS = [
   { id: 'masyvas', name: 'Medienos masyvas', what: 'Vientisos lentos arba suklijuotos lamelės. Per visą storį – ta pati mediena.', plus: 'Galima šlifuoti ir atnaujinti ne kartą, matoma tikra briauna.', minus: 'Keičiasi nuo drėgmės, todėl konstrukcijoje jam reikia palikti laisvumo.', use: 'Stalviršiai, kojos, lovų rėmai' },
-  { id: 'lukstas', name: 'Lukštuota plokštė', what: 'Plonas tikros medienos lukštas ant MDF, medžio drožlių arba faneros pagrindo.', plus: 'Stabilus didelis plotas, raštą galima suderinti per visus fasadus.', minus: 'Lukštas plonas, todėl giliai šlifuoti jo negalima.', use: 'Spintų ir virtuvės fasadai, nugarėlės' },
-  { id: 'fanera', name: 'Faneruotė', what: 'Kryžmai suklijuoti medienos sluoksniai. Briaunoje matomos juostelės.', plus: 'Tvirta ir lengvesnė, briauną galima palikti atvirą.', minus: 'Matoma sluoksniuota briauna patinka ne visiems.', use: 'Stalčiai, lentynos, vaikų baldai' },
+  { id: 'lukstas', name: 'Faneruota plokštė', what: 'Plonas tikros medienos lukštas (faneruotė) ant MDF, medžio drožlių arba faneros pagrindo.', plus: 'Stabilus didelis plotas, raštą galima suderinti per visus fasadus.', minus: 'Lukštas plonas, todėl giliai šlifuoti jo negalima.', use: 'Spintų ir virtuvės fasadai, nugarėlės' },
+  { id: 'fanera', name: 'Fanera', what: 'Kryžmai suklijuoti medienos sluoksniai. Briaunoje matomos juostelės.', plus: 'Tvirta ir lengvesnė, briauną galima palikti atvirą.', minus: 'Matoma sluoksniuota briauna patinka ne visiems.', use: 'Stalčiai, lentynos, vaikų baldai' },
   { id: 'mdf', name: 'MDF', what: 'Smulkaus medienos plaušo plokštė be rievių.', plus: 'Lygus paviršius dažymui, galima frezuoti profilius.', minus: 'Neatspari vandeniui, jei pažeistas dažų sluoksnis.', use: 'Dažyti fasadai ir durelės' },
   { id: 'mdp', name: 'Laminuota drožlių plokštė (MDP)', what: 'Medžio drožlių pagrindas su dekoratyvine danga. Medžio raštas – spausdintas.', plus: 'Mažiausia kaina, danga atspari kasdieniam valymui.', minus: 'Išdaužto krašto atnaujinti neįmanoma.', use: 'Korpusai, vidinės lentynos' },
 ];

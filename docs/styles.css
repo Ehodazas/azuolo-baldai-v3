@@ -226,14 +226,14 @@ fieldset legend{font-weight:560;margin-bottom:10px;padding:0}fieldset legend spa
 .wrow{margin-top:14px}.wrow>p{margin-bottom:8px}
 .cfg-s{background:var(--paper);border-radius:var(--r);padding:12px 12px 14px}
 .cfg-s .plan{max-height:30svh}
-.cfg-s .side{display:none}
+.cfg-s .side{display:none}.side-m{display:block;margin-top:-6px}@media (min-width:900px){.side-m{display:none}}
 .cfg-p{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-top:8px}
 .cfg-e{font-size:var(--t0);color:var(--muted);line-height:1.2}.cfg-pr{font-size:var(--t4);font-stretch:118%;font-weight:480;letter-spacing:-.02em;line-height:1.1}
 .cfg-n{font-size:var(--t0)}
 .cfg-p .btn{margin-left:auto}
 .sum{display:grid;gap:18px;border-top:3px solid var(--front);padding-top:22px}.sum h2{font-size:var(--t3)}
 .sum dl div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid var(--line)}.sum dl div:last-child{font-weight:600;border:0}
-@media (max-width:899px){.cfg-v{position:sticky;top:var(--hd);z-index:4;margin-inline:calc(var(--g)*-1)}.cfg-s{border-radius:0;box-shadow:0 10px 18px -14px rgb(31 26 26/.5);padding:4px var(--g) 10px}.cfg-s .plan{max-height:25svh}.cfg-n{display:none}.cfg-pr{font-size:1.625rem}html:has(.cfgp){scroll-padding-top:calc(var(--hd) + 40svh)}.cfgp .hd{z-index:20}}
+@media (max-width:899px){.cfg-v{position:sticky;top:var(--hd);z-index:4;margin-inline:calc(var(--g)*-1)}.cfg-s{border-radius:0;box-shadow:0 10px 18px -14px rgb(31 26 26/.5);padding:4px var(--g) 10px}.cfg-s .plan{max-height:25svh}.cfg-pr{font-size:1.625rem}html:has(.cfgp){scroll-padding-top:calc(var(--hd) + 40svh)}.cfgp .hd{z-index:20}}
 @media (max-height:560px) and (max-width:899px){.cfg-v{position:static}}
 @media (min-width:900px){.cfg{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:48px;align-items:start}.cfg-v{position:sticky;top:calc(var(--hd) + 12px)}.cfg-s{padding:26px 30px 24px}.cfg-s .plan,.cfg-s .side{display:block;width:min(100%,max(330px,calc((100svh - 470px)*1.1)));margin-inline:auto}.cfg-s .plan{max-height:none}.cfg-s .side{margin-top:10px}.cfg-p{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.cfg-f{padding-top:0}}
 .kn{padding:0 var(--g);display:grid;gap:var(--s4)}.kn section{padding-top:var(--s5)}.kn h2{margin-bottom:14px}.kn .tl{margin-top:8px}
@@ -281,7 +281,7 @@ fieldset legend{font-weight:560;margin-bottom:10px;padding:0}fieldset legend spa
 .toast a,.toast button{min-height:44px;padding:0 10px;display:inline-flex;align-items:center;font-weight:560;text-decoration:underline;color:#fff}
 .lb{width:100vw;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);color:#fff;overscroll-behavior:contain}
 .lb-in{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
-.lb-s{min-height:0;display:grid;place-items:center;padding:16px;overflow:hidden}.lb-s img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb-s{touch-action:pan-y pinch-zoom;min-height:0;display:grid;place-items:center;padding:16px;overflow:hidden}.lb-s img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .lb-b{display:flex;align-items:center;gap:8px 20px;padding:8px var(--g) calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap}.lb-b p{flex:1 1 260px;font-size:var(--t0);margin:0}.lb-b button{min-height:48px;font-weight:560;padding:0 6px}
 .lb-b p,.lb button:focus-visible{outline-color:#e8c48f}
 @view-transition{navigation:auto}
@@ -292,3 +292,5 @@ fieldset legend{font-weight:560;margin-bottom:10px;padding:0}fieldset legend spa
 @media print{.hd,.ft-cta,.toast,.btn{display:none}}
 code{font:inherit;font-weight:600}
 @media (max-width:899px){.dim text{font-size:19px}}
+html:has(.flt){scroll-padding-top:calc(var(--hd) + 72px)}
+.kt-i{position:relative}.kt-i .illus{position:absolute;left:0;bottom:0;padding:8px 14px;background:var(--ground);color:var(--ink)}

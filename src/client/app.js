@@ -27,6 +27,7 @@ export const store = {
   remove(k) { const i = memory.indexOf(k); if (i < 0) return -1; write(memory.filter(x => x !== k)); return i; },
   insert(k, i) { if (valid(k) && !memory.includes(k)) { const a = [...memory]; a.splice(i, 0, k); write(a); } },
   replace(a, b) { if (!valid(b)) return; const l = memory.map(x => (x === a ? b : x)); write([...new Set(l)]); },
+  removeAll(l) { write(memory.filter(x => !l.includes(x))); },
   clear() { const old = [...memory]; write([]); return old; }, restore(l) { write(l.filter(valid)); },
 };
 /** Žmogui skaitomas elemento aprašymas. */
@@ -50,6 +51,9 @@ export function toast(text, { undo, link } = {}) {
   if (undo) $('button', el).onclick = () => { undo(); hide(); };
   const hide = () => { el.classList.add('bye'); tt = setTimeout(() => { el.hidden = true; }, 220); };
   tt = setTimeout(hide, 6000);
+  // kol rodyklė ar fokusas ant pranešimo, jis nedingsta
+  const hold = () => clearTimeout(tt), go = () => { clearTimeout(tt); tt = setTimeout(hide, 3000); };
+  el.onpointerenter = hold; el.onpointerleave = go; const u = $('button, a', el); if (u) { u.onfocus = hold; u.onblur = go; }
 }
 export function toggle(key) {
   if (store.has(key)) { const i = store.remove(key); toast(`Pašalinta: ${info(key).title}`, { undo: () => store.insert(key, i) }); }

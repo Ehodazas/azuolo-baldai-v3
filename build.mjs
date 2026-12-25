@@ -129,7 +129,7 @@ pages.push(page({
 
 <section class="mat" aria-labelledby="mat-h">
   <div class="mat-p">${pic(r, 'detale-stalvirsis', 'Ąžuolo stalviršis iš arti: matomos rievės ir šakelė, ant stalo lėkštės ir kriaušės', { sizes: '(min-width: 900px) 42vw, 100vw', pos: '50% 80%' })}</div>
-  <div class="mat-t"><h2 id="mat-h">„Medinis“ gali reikšti penkis skirtingus dalykus</h2><p>Masyvas, lukštas, faneruotė, MDF ir laminuota plokštė iš priekio gali atrodyti panašiai. Skirtumas matyti briaunoje ir po dešimties metų.</p>
+  <div class="mat-t"><h2 id="mat-h">„Medinis“ gali reikšti penkis skirtingus dalykus</h2><p>Masyvas, faneruota plokštė, fanera, MDF ir laminuota plokštė iš priekio gali atrodyti panašiai. Skirtumas matyti briaunoje ir po dešimties metų.</p>
     <ul class="mat-l">${BOARDS.slice(0, 3).map(b => `<li>${boardSVG(b.id)}<div><h3>${b.name}</h3><p>${b.use}</p></div></li>`).join('')}</ul>
     <a class="tl" href="mediena.html">Palyginti medieną ir plokštes</a></div>
 </section>
@@ -190,7 +190,7 @@ const sample = (side, w, f) => `<div class="sm" data-sm="${side}"><button class=
 <dl data-sm-info></dl>
 <div class="acts"><a class="btn" data-sm-table href="stalo-konfiguratorius.html">Naudoti stalui</a>${saveBtn(`mediena:${w}-${f}`, WOODS.find(x => x.id === w).name)}</div></div></div>`;
 pages.push(page({
-  path: 'mediena.html', title: 'Mediena ir apdaila: masyvas, faneruotė, MDF | Ąžuolo Baldai', desc: 'Palyginkite ąžuolą, uosį, riešutmedį ir beržą, alyvą ir laką. Kuo skiriasi masyvas, lukštuota plokštė, faneruotė, MDF ir MDP.', scripts: ['mediena.js'],
+  path: 'mediena.html', title: 'Mediena ir apdaila: masyvas, fanera, MDF | Ąžuolo Baldai', desc: 'Palyginkite ąžuolą, uosį, riešutmedį ir beržą, alyvą ir laką. Kuo skiriasi masyvas, faneruota plokštė, fanera, MDF ir MDP.', scripts: ['mediena.js'],
   body: r => `<div class="ph"><h1>Padėkite du pavyzdžius greta</h1><p>Pasirinkite medieną kiekvienoje pusėje. Paspaudę nuotrauką pamatysite rieves iš arti.</p></div>
 <div class="smp" data-samples>${sample('a', 'azuolas', 'alyva')}${sample('b', 'riesutmedis', 'alyva')}</div>
 <p class="illus">Medienos nuotraukos: Achim Raschka, <a href="https://commons.wikimedia.org/wiki/Category:Wood_by_species">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.lt">CC BY-SA 3.0</a>, apkirptos. Nuotraukose matyti rūšis, o ne apdaila. Ekrane tonas skiriasi, todėl prieš užsakydami paprašykite tikro pavyzdžio.</p>
@@ -206,7 +206,7 @@ pages.push(page({
   <div class="cfg-v"><div class="cfg-s">
     <svg class="plan" viewBox="-6 0 412 276" role="img" aria-labelledby="pl-t" data-plan><title id="pl-t">Stalas iš viršaus</title></svg>
     <svg class="side" viewBox="-6 0 412 92" role="img" aria-labelledby="sd-t" data-side><title id="sd-t">Stalas iš šono</title></svg>
-    <div class="cfg-p"><div><p class="cfg-e">Pavyzdinė kaina</p><p class="cfg-pr" data-price data-testid="price">${T.eur(T.price(T.DEFAULT))}</p></div><p class="cfg-n" data-seats>Telpa apie 6</p><button class="btn" type="button" data-cfg-save data-testid="cfg-save">Į mano projektą</button></div>
+    <div class="cfg-p"><div><p class="cfg-e">Pavyzdinė kaina</p><p class="cfg-pr" data-price data-testid="price">${T.eur(T.price(T.DEFAULT))}</p><p class="cfg-n" data-seats>Telpa apie 6 žmones</p></div><button class="btn" type="button" data-cfg-save data-testid="cfg-save">Į mano projektą</button></div>
   </div></div>
   <form class="cfg-f" autocomplete="off">
     ${radio('wood', T.WOOD, 'Mediena')}
@@ -218,9 +218,10 @@ pages.push(page({
       <div class="room"><div class="fld"><label for="k-l">Kambario ilgis, cm</label><input id="k-l" inputmode="numeric" maxlength="4" autocomplete="off"></div><div class="fld"><label for="k-w">Kambario plotis, cm</label><input id="k-w" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>
       <p class="fit" data-fit role="status" data-testid="fit"></p></fieldset>
     ${radio('legs', T.LEGS, 'Kojos', { medines: 'Kampuose, su rėmu', metalines: 'Vidurys lieka laisvas' })}
-    ${radio('finish', T.FINISH, 'Apdaila', { alyva: 'Matinė, lengva atnaujinti', lakas: 'Mažiau kasdienės priežiūros' })}
     ${radio('edge', T.EDGE, 'Briaunos profilis')}
     <p class="fine">Briaunos profilis pavyzdinės kainos nekeičia. Jis bus nurodytas užklausoje.</p>
+    <svg class="side side-m" viewBox="-6 0 412 92" aria-hidden="true" data-side-m></svg>
+    ${radio('finish', T.FINISH, 'Apdaila', { alyva: 'Matinė, lengva atnaujinti', lakas: 'Mažiau kasdienės priežiūros' })}
     <section class="sum" aria-labelledby="su-h"><h2 id="su-h">Iš ko susideda kaina</h2><dl data-parts></dl>${priceNote}
       <div class="acts"><a class="btn" href="uzklausa.html" data-cfg-ask>Siųsti su užklausa</a><button class="tl" type="button" data-cfg-reset>Pradėti iš naujo</button></div></section>
   </form>
@@ -277,7 +278,7 @@ pages.push(page({
   body: r => `<div class="kt"><div class="kt-t"><h1>Kontaktai</h1><a class="kt-b" href="tel:${SITE.phoneHref}">${SITE.phone}</a><a class="kt-b" href="mailto:${SITE.email}">${SITE.email}</a>
 <dl><div><dt>Dirbtuvė</dt><dd>${SITE.address}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Kaunas" target="_blank" rel="noopener">Atidaryti Google Maps</a></dd></div><div><dt>Darbo laikas</dt><dd>${SITE.hours}</dd></div><div><dt>Prieš atvykstant</dt><dd>Paskambinkite, kad paruoštume jus dominančios medienos pavyzdžius.</dd></div></dl>
 <p class="note"><strong>Pavyzdiniai kontaktai.</strong> Telefonas, el. paštas ir adresas bus pakeisti tikrais.</p><a class="btn" href="uzklausa.html">Pateikti užklausą</a></div>
-<div class="kt-i">${pic(r, 'dirbtuve-matavimas', 'Meistras rulete matuoja faneros detales ant darbastalio', { sizes: '(min-width: 900px) 50vw, 100vw', lazy: false, high: true, pos: '60% 50%' })}</div></div>` }));
+<div class="kt-i">${pic(r, 'dirbtuve-matavimas', 'Meistras rulete matuoja faneros detales ant darbastalio', { sizes: '(min-width: 900px) 50vw, 100vw', lazy: false, high: true, pos: '60% 50%' })}<p class="illus">Nuotrauka iliustracinė, ne mūsų dirbtuvės.</p></div></div>` }));
 
 const priv = readFileSync('src/privatumas.html', 'utf8');
 pages.push(page({ path: 'privatumas.html', title: 'Privatumo politika | Ąžuolo Baldai', desc: 'Kaip tvarkomi užklausos formoje pateikti duomenys ir kas saugoma jūsų naršyklėje.', body: `<div class="ph ph-s"><h1>Privatumo politika</h1></div><div class="prose">${priv}</div>`, noCta: true }));
