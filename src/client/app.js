@@ -113,7 +113,9 @@ if (seat) {
     $('[data-len]', seat).textContent = `${c.l} cm`; input.setAttribute('aria-valuetext', `${c.l} centimetrų`);
     $('[data-n]', seat).textContent = n; $('[data-nw]', seat).textContent = plural(n, 'vieta', 'vietos', 'vietų'); $('[data-seat-link]', seat).href = `stalo-konfiguratorius.html#${T.encode(c)}`;
   };
-  input.addEventListener('input', draw); draw();
+  input.addEventListener('input', draw);
+  // brėžinys piešiamas tik priartėjus prie jo, kad netrukdytų pirmam ekranui
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); draw(); } }, { rootMargin: '500px' }); io.observe(seat); } else draw();
 }
 
 /* ---------- Galerijos filtras ---------- */

@@ -65,6 +65,7 @@ test.describe('konfigūratorius @calculator', () => {
     await page.reload(); await expect(page.locator('input[name="wood"][value="uosis"]')).toBeChecked(); await expect(page.getByTestId('cfg-save')).toHaveText('Įsiminta'); await pick(page, 'legs', 'metalines'); await expect(page.getByTestId('cfg-save')).toHaveText('Išsaugoti pakeitimus'); await page.getByTestId('cfg-save').click(); expect(await saved(page)).toEqual(['stalas:uosis.staciakampis.200x90.metalines.alyva.tiesi']);
     await page.goto('uzklausa.html'); await expect(page.getByTestId('summary')).toContainText('metaliniai rėmai'); await expect(page.getByTestId('summary')).toContainText('pavyzdinė kaina 1 460 €');
   });
+  test('kambario patikra reaguoja į stalo dydį', async ({ page }) => { await page.goto('stalo-konfiguratorius.html'); const f = page.getByTestId('fit'); await page.locator('#k-l').fill('400'); await page.locator('#k-w').fill('300'); await expect(f).toContainText('Užteks atitraukti'); await range(page, '#c-l', 280); await expect(f).toContainText('per mažai'); await page.locator('#k-w').fill('abc'); await expect(f).toContainText('centimetrais'); });
   test('sugadinta nuoroda atveria numatytąjį stalą', async ({ page }) => { await page.goto('stalo-konfiguratorius.html#zzz.<img>'); await expect(page.getByTestId('price')).toHaveText('1 350 €'); });
 });
 

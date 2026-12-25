@@ -10,10 +10,10 @@
 <meta name="theme-color" content="#4a1d24">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/mona-lt-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=my2zpj73">
+<link rel="stylesheet" href="styles.css?v=my303utm">
 <script>document.documentElement.classList.add('js')</script>
-<script type="module" src="js/app.js?v=my2zpj73"></script>
-<script type="module" src="js/konfiguratorius.js?v=my2zpj73"></script>
+<script type="module" src="js/app.js?v=my303utm"></script>
+<script type="module" src="js/konfiguratorius.js?v=my303utm"></script>
 </head>
 <body class="cfgp">
 <a class="skip" href="#turinys">Pereiti prie turinio</a>
@@ -45,6 +45,9 @@
     <fieldset data-group="size"><legend>Matmenys</legend>
       <label class="rng" for="c-l"><span data-l-name>Ilgis</span> <output data-l-out>180 cm</output></label><input id="c-l" type="range" name="l" min="120" max="300" step="5" value="180">
       <div class="wrow" data-w-row><p id="w-l">Plotis</p><div class="opts" role="group" aria-labelledby="w-l"><label><input type="radio" name="w" value="80"><span>80 cm</span></label><label><input type="radio" name="w" value="90" checked><span>90 cm</span></label><label><input type="radio" name="w" value="100"><span>100 cm</span></label></div></div></fieldset>
+    <fieldset data-group="room"><legend>Ar tilps jūsų kambaryje? <span>(neprivaloma)</span></legend>
+      <div class="room"><div class="fld"><label for="k-l">Kambario ilgis, cm</label><input id="k-l" inputmode="numeric" maxlength="4" autocomplete="off"></div><div class="fld"><label for="k-w">Kambario plotis, cm</label><input id="k-w" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>
+      <p class="fit" data-fit role="status" data-testid="fit"></p></fieldset>
     <fieldset data-group="legs"><legend>Kojos</legend><div class="opts"><label><input type="radio" name="legs" value="medines" checked><span>Medinės kojos<small>Kampuose, su rėmu</small></span></label><label><input type="radio" name="legs" value="metalines"><span>Metaliniai rėmai<small>Vidurys lieka laisvas</small></span></label></div></fieldset>
     <fieldset data-group="finish"><legend>Apdaila</legend><div class="opts"><label><input type="radio" name="finish" value="alyva" checked><span>Alyva<small>Matinė, lengva atnaujinti</small></span></label><label><input type="radio" name="finish" value="lakas"><span>Lakas<small>Mažiau kasdienės priežiūros</small></span></label></div></fieldset>
     <fieldset data-group="edge"><legend>Briaunos profilis</legend><div class="opts"><label><input type="radio" name="edge" value="tiesi" checked><span>Tiesi briauna</span></label><label><input type="radio" name="edge" value="nuozulni"><span>Nuožulni briauna</span></label><label><input type="radio" name="edge" value="apvali"><span>Užapvalinta briauna</span></label></div></fieldset>

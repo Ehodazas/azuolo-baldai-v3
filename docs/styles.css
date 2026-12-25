@@ -222,6 +222,7 @@ fieldset legend{font-weight:560;margin-bottom:10px;padding:0}fieldset legend spa
 .cfg-f{display:grid;gap:30px;padding-top:26px}
 .wd span{padding:6px 16px 6px 6px!important;gap:12px}.wd img{width:56px;height:40px;object-fit:cover;border-radius:2px}
 .rng{display:flex;justify-content:space-between;align-items:baseline}.rng output{font-weight:560;font-size:var(--t3)}
+.room{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fit{min-height:3.1em;margin-top:10px;font-size:var(--t0);padding-left:14px;border-left:4px solid transparent}.fit[data-fit=gerai]{border-color:#2d5a34}.fit[data-fit=ankšta]{border-color:#b07a1f}.fit[data-fit="per mažai"],.fit[data-fit=netelpa]{border-color:var(--err)}
 .wrow{margin-top:14px}.wrow>p{margin-bottom:8px}
 .cfg-s{background:var(--paper);border-radius:var(--r);padding:12px 12px 14px}
 .cfg-s .plan{max-height:30svh}

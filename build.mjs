@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import * as D from './src/data.mjs';
 import * as T from './src/client/stalas.js';
 import { boardSVG } from './src/boards.mjs';
+if (process.env.SITE_URL) D.SITE.url = process.env.SITE_URL; // tik SEO patikrai
 const { SITE, CATEGORIES, PROJECTS, WOODS, FINISHES, BOARDS, STEPS, FACTORS, CARE } = D;
 const IMG = JSON.parse(readFileSync('src/images.json', 'utf8'));
 const V = Date.now().toString(36);
@@ -80,7 +81,7 @@ ${typeof body === 'function' ? body(r) : body}
 
 const priceRows = rows => `<dl class="prices">${rows.map(([n, d, p]) => `<div><dt>${esc(n)}<span>${esc(d)}</span></dt><dd>${p.replace(/ /g, '\u00a0').replace('nuo\u00a0', 'nuo ')}</dd></div>`).join('')}</dl>`;
 const priceNote = '<p class="note"><strong>Pavyzdinės kainos.</strong> Jos rodo, kaip veiktų kainoraštis. Tikras kainas turi patvirtinti dirbtuvė.</p>';
-const card = (r, p, sizes, cls = '') => { const [img, alt, pos] = p.images[0]; return `<article class="pc ${cls}" data-cat="${p.cat}"><a class="pc-a" href="${r}projektai/${p.slug}.html" data-vt><span class="pc-i">${pic(r, img, alt, { sizes, pos })}</span><h3>${esc(p.title)}</h3></a><p>${esc(cat(p.cat).nav)}. ${esc(p.materials)}</p>${saveBtn('projektas:' + p.slug, p.title)}</article>`; };
+const card = (r, p, sizes, cls = '', first = false) => { const [img, alt, pos] = p.images[0]; return `<article class="pc ${cls}" data-cat="${p.cat}"><a class="pc-a" href="${r}projektai/${p.slug}.html" data-vt><span class="pc-i">${pic(r, img, alt, { sizes, pos, lazy: !first, high: first })}</span><h3>${esc(p.title)}</h3></a><p>${esc(cat(p.cat).nav)}. ${esc(p.materials)}</p>${saveBtn('projektas:' + p.slug, p.title)}</article>`; };
 
 const pages = [];
 /* ---------- Pradžia ---------- */
@@ -164,7 +165,8 @@ pages.push(page({
   body: r => `<div class="ph"><h1>Projektų pavyzdžiai</h1><p>Tai iliustraciniai pavyzdžiai, o ne mūsų atlikti darbai. Prie kiekvieno aprašyta, kaip tokį baldą būtų galima pagaminti jums.</p></div>
 <div class="flt" role="group" aria-label="Filtruoti pagal baldą" data-filter><button type="button" data-f="" aria-pressed="true">Visi</button>${CATEGORIES.map(c => `<button type="button" data-f="${c.id}" aria-pressed="false">${c.nav}</button>`).join('')}</div>
 <p class="vh" role="status" data-filter-status></p>
-<div class="gal" data-gallery>${PROJECTS.map((p, i) => card(r, p, '(min-width: 900px) 50vw, 100vw', 'g-' + p.span)).join('\n')}</div>` }));
+<h2 class="vh">Pavyzdžių sąrašas</h2>
+<div class="gal" data-gallery>${PROJECTS.map((p, i) => card(r, p, '(min-width: 900px) 50vw, 100vw', 'g-' + p.span, !i)).join('\n')}</div>` }));
 PROJECTS.forEach((p, i) => {
   const next = PROJECTS[(i + 1) % PROJECTS.length]; const c = cat(p.cat); const [im, alt, pos] = p.images[0]; const wide = IMG[im].w > IMG[im].h;
   const zoom = (r, [n, a, o], j, sizes, first) => `<button class="zm" type="button" data-zoom="${j}" aria-label="Padidinti nuotrauką: ${esc(a)}">${pic(r, n, a, { sizes, pos: o, lazy: !first, high: first })}</button>`;
@@ -182,7 +184,7 @@ ${illus.replace('Nuotraukos iliustracinės: tai ne mūsų atlikti darbai.', 'Ili
 });
 
 /* ---------- Mediena ---------- */
-const sample = (side, w, f) => `<div class="sm" data-sm="${side}"><button class="sm-i" type="button" data-sm-zoom aria-label="Padidinti medienos pavyzdį">${WOODS.map(x => pic('', x.img, x.name + ', medienos paviršius iš arti', { sizes: '(min-width: 900px) 50vw, 100vw', cls: x.id === w ? 'on' : '', lazy: x.id !== w, attrs: ` data-w="${x.id}"` })).join('')}</button>
+const sample = (side, w, f) => `<div class="sm" data-sm="${side}"><button class="sm-i" type="button" data-sm-zoom aria-label="Padidinti medienos pavyzdį">${WOODS.map(x => { const on = x.id === w; const h = pic('', x.img, x.name + ', medienos paviršius iš arti', { sizes: '50vw', cls: on ? 'on' : '', lazy: false, high: on && side === 'a', attrs: ` data-w="${x.id}"` }); return on ? h : `<template data-w="${x.id}">${h}</template>`; }).join('')}</button>
 <div class="sm-c"><fieldset><legend>${side === 'a' ? 'Pirmas pavyzdys' : 'Antras pavyzdys'}</legend><div class="opts">${WOODS.map(x => `<label><input type="radio" name="w-${side}" value="${x.id}"${x.id === w ? ' checked' : ''}><span>${x.name}</span></label>`).join('')}</div></fieldset>
 <fieldset><legend>Apdaila</legend><div class="opts">${FINISHES.map(x => `<label><input type="radio" name="f-${side}" value="${x.id}"${x.id === f ? ' checked' : ''}><span>${x.name}</span></label>`).join('')}</div></fieldset>
 <dl data-sm-info></dl>
@@ -212,6 +214,9 @@ pages.push(page({
     <fieldset data-group="size"><legend>Matmenys</legend>
       <label class="rng" for="c-l"><span data-l-name>Ilgis</span> <output data-l-out>180 cm</output></label><input id="c-l" type="range" name="l" min="120" max="300" step="5" value="180">
       <div class="wrow" data-w-row><p id="w-l">Plotis</p><div class="opts" role="group" aria-labelledby="w-l">${T.WIDTHS.map(w => `<label><input type="radio" name="w" value="${w}"${w === 90 ? ' checked' : ''}><span>${w} cm</span></label>`).join('')}</div></div></fieldset>
+    <fieldset data-group="room"><legend>Ar tilps jūsų kambaryje? <span>(neprivaloma)</span></legend>
+      <div class="room"><div class="fld"><label for="k-l">Kambario ilgis, cm</label><input id="k-l" inputmode="numeric" maxlength="4" autocomplete="off"></div><div class="fld"><label for="k-w">Kambario plotis, cm</label><input id="k-w" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>
+      <p class="fit" data-fit role="status" data-testid="fit"></p></fieldset>
     ${radio('legs', T.LEGS, 'Kojos', { medines: 'Kampuose, su rėmu', metalines: 'Vidurys lieka laisvas' })}
     ${radio('finish', T.FINISH, 'Apdaila', { alyva: 'Matinė, lengva atnaujinti', lakas: 'Mažiau kasdienės priežiūros' })}
     ${radio('edge', T.EDGE, 'Briaunos profilis')}
@@ -253,7 +258,7 @@ pages.push(page({
   path: 'uzklausa.html', title: 'Užklausa dėl baldų pagal matmenis | Ąžuolo Baldai', desc: 'Papasakokite, kokio baldo reikia, ir pridėkite nuotrauką ar eskizą. Tikslių matmenų pradžioje nereikia.', scripts: ['uzklausa.js'], noCta: true,
   body: r => `<div class="uz"><div class="uz-s"><h1>Papasakokite, ko reikia</h1><p class="lead">Privalomi tik jūsų vardas ir vienas kontaktas. Visa kita padeda greičiau paskaičiuoti, bet gali palaukti.</p><div data-summary data-testid="summary"></div><p class="alt">Paprasčiau paskambinti? <a href="tel:${SITE.phoneHref}">${SITE.phone}</a>, <span style="white-space:nowrap">${SITE.hours}</span></p></div>
 <form class="frm" novalidate data-form data-testid="contact-form">
-  <p class="demo-n" data-demo hidden><strong>Demonstracinė forma.</strong> Siuntimas dar neprijungtas, todėl užklausa niekam nebus išsiųsta.</p>
+  <p class="demo-n" data-demo><strong>Demonstracinė forma.</strong> Siuntimas dar neprijungtas, todėl užklausa niekam nebus išsiųsta.</p>
   <fieldset><legend>Kokio baldo reikia? <span>(neprivaloma, galima kelis)</span></legend><div class="opts" data-types>${CATEGORIES.map(c => `<label><input type="checkbox" name="tipai[]" value="${c.id}"><span>${c.nav}</span></label>`).join('')}<label><input type="checkbox" name="tipai[]" value="kita"><span>Kita</span></label></div><div class="opts sub" data-sub hidden></div></fieldset>
   ${field('matmenys', 'Apytiksliai matmenys <span>(neprivaloma)</span>', '<input id="matmenys" name="matmenys" maxlength="200" aria-describedby="matmenys-h">', 'Pvz., niša 240 cm pločio, 265 cm aukščio')}
   ${field('biudzetas', 'Biudžetas <span>(neprivaloma)</span>', '<select id="biudzetas" name="biudzetas"><option value="">Dar nežinau</option><option value="iki-1000">Iki 1 000 €</option><option value="1000-3000">1 000–3 000 €</option><option value="3000-7000">3 000–7 000 €</option><option value="virs-7000">Daugiau nei 7 000 €</option></select>')}
@@ -279,8 +284,10 @@ pages.push(page({ path: 'privatumas.html', title: 'Privatumo politika | Ąžuolo
 page({ path: '404.html', title: 'Puslapis nerastas | Ąžuolo Baldai', desc: 'Tokio puslapio nėra.', noCta: true, body: `<div class="ph nf"><h1>Už šių durų nieko nėra</h1><p>Puslapis perkeltas arba nuorodoje yra klaida.</p><div class="acts"><a class="btn" href="index.html">Į pradžią</a><a class="tl" href="projektai.html">Žiūrėti projektus</a></div></div>` });
 
 /* ---------- Failai ---------- */
+// Lengvas JS sutraukimas: pašalinamos tik ištisinės komentarų eilutės ir įtraukos
+const slim = t => t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
 mkdirSync('docs/js', { recursive: true }); mkdirSync('docs/fonts', { recursive: true });
-for (const f of readdirSync('src/client')) copyFileSync(`src/client/${f}`, `docs/js/${f}`);
+for (const f of readdirSync('src/client')) writeFileSync(`docs/js/${f}`, slim(readFileSync(`src/client/${f}`, 'utf8')));
 for (const f of readdirSync('src/fonts').filter(f => f.endsWith('.woff2'))) copyFileSync(`src/fonts/${f}`, `docs/fonts/${f}`);
 if (!existsSync('docs/config.js')) copyFileSync('src/config.js', 'docs/config.js'); else copyFileSync('src/config.js', 'docs/config.js');
 // Naršyklei reikalingi katalogo duomenys (pavadinimai ir miniatiūros)

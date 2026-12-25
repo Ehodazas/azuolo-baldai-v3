@@ -54,6 +54,15 @@ export function seats(cfg) {
   return Math.floor((c.l - allow) / 60) * 2 + 2;
 }
 
+/** Ar stalas telpa kambaryje: laisvas tarpas (cm) nuo stalo krašto iki sienos, stalui stovint viduryje.
+ *  90 cm patogu atitraukti kėdę ir praeiti, 70 cm užtenka tik atsisėsti. */
+export function clearance(cfg, roomL, roomW) {
+  const c = normalize(cfg); const a = Number(roomL), b = Number(roomW);
+  if (!(a >= 100 && a <= 2000 && b >= 100 && b <= 2000)) return null;
+  const long = Math.max(a, b), short = Math.min(a, b); const ends = Math.floor((long - c.l) / 2), sides = Math.floor((short - c.w) / 2); const m = Math.min(ends, sides);
+  return { ends, sides, fit: m >= 90 ? 'gerai' : m >= 70 ? 'ankšta' : m >= 0 ? 'per mažai' : 'netelpa' };
+}
+
 export const encode = cfg => { const c = normalize(cfg); return [c.wood, c.shape, `${c.l}x${c.w}`, c.legs, c.finish, c.edge].join('.'); };
 export function decode(code) {
   const p = String(code || '').split('.');

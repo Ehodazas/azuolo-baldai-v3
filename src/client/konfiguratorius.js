@@ -23,8 +23,17 @@ const fill = () => {
   const round = cfg.shape === 'apvalus', R = round ? T.DIA : T.LEN; len.min = R.min; len.max = R.max; len.value = cfg.l;
   $('[data-l-name]').textContent = round ? 'Skersmuo' : 'Ilgis'; $('[data-w-row]').hidden = round; if (!round) $(`input[name="w"][value="${cfg.w}"]`, form).checked = true;
 };
+const room = () => {
+  const a = $('#k-l').value.trim(), b = $('#k-w').value.trim(), el = $('[data-fit]'); const r = T.clearance(cfg, a, b);
+  if (!a || !b) { el.textContent = ''; el.dataset.fit = ''; return; }
+  if (!r) { el.textContent = 'Įrašykite matmenis centimetrais, pvz., 420 ir 310.'; el.dataset.fit = ''; return; }
+  const left = `Aplink stalą lieka po ${r.sides} cm iš šonų ir po ${r.ends} cm iš galų.`;
+  el.dataset.fit = r.fit;
+  el.textContent = r.fit === 'gerai' ? `${left} Užteks atitraukti kėdę ir praeiti.` : r.fit === 'ankšta' ? `${left} Atsisėsti pavyks, bet praeiti už sėdinčiojo bus ankšta.` : r.fit === 'per mažai' ? `${left} To per mažai. Rinkitės trumpesnį ar siauresnį stalą arba vieną pusę statykite prie sienos.` : 'Šis stalas į tokį kambarį netelpa. Rinkitės mažesnį.';
+};
 let live;
 const state = () => {
+  room();
   const p = T.priceParts(cfg), n = T.seats(cfg), code = T.encode(cfg);
   $('[data-l-out]').textContent = `${cfg.l} cm`; len.setAttribute('aria-valuetext', `${cfg.l} centimetrų`);
   $('[data-price]').textContent = T.eur(p.total); $('[data-seats]').textContent = `Telpa apie ${n} ${plural(n, 'žmogų', 'žmones', 'žmonių')}`;
@@ -36,6 +45,7 @@ const state = () => {
   clearTimeout(live); live = setTimeout(() => { $('[data-cfg-live]').textContent = `${T.describe(cfg)}. Pavyzdinė kaina ${T.eur(p.total)}.`; }, 700);
 };
 form.addEventListener('input', e => {
+  if (e.target.id === 'k-l' || e.target.id === 'k-w') { room(); return; }
   const v = n => form.elements[n].value; const was = cfg.shape;
   const next = { wood: v('wood'), shape: v('shape'), legs: v('legs'), finish: v('finish'), edge: v('edge'), l: +len.value, w: +v('w') };
   if (was !== next.shape && next.shape === 'apvalus') { lastRect = cfg.l; next.l = 120; } else if (was === 'apvalus' && next.shape !== 'apvalus') next.l = lastRect;
