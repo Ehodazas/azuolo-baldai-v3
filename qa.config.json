@@ -51,7 +51,7 @@
     "clientEmails": []
   },
   "preview": {
-    "build": "node build.mjs",
+    "build": "npm run build:qa",
     "serve": "node scripts/serve.mjs docs 4173",
     "url": "http://127.0.0.1:4173"
   },

@@ -61,7 +61,35 @@
 | S17 | https://stolarstvimikel.cz | „3D konfigurátor“ antraštėje, Instrument Sans 92 px, tamsu | Konfigūratorius visada pasiekiamas |
 
 ### Awwwards įkvėpimo lentelė
-@@AWWWARDS@@
+Atrinkta 25 svetainės. SOTD balas – bendras Awwwards įvertinimas iš 10. HM puslapiuose bendro balo neradome, todėl nurodyta tik data. Neatsidarė arba nespėta peržiūrėti: USM (404), Otto Objects, Obys Grids, Santioni – jos nevertintos.
+
+| Projektas | Awwwards | Stipriausias sprendimas | Ką adaptuoti | Kaip integruota į V3 | Ko neperimti |
+|---|---|---|---|---|---|
+| [House of Corto](https://www.houseofcorto.com/) | SOTD 2025-12-03, 7,26 | Nuotraukas dengia vienspalvės plokštės, kurios pakyla | Plokštę kaip durelę | Pradžios frontas ir nuotraukų atidengimas iš šono | Begalinio tinklelio: neaišku, kur esi |
+| [Santal](https://santalarch.com/) | SOTD 2026-11-15, 7,25 | Lėtame tinkle matėsi tik tuščias fonas | Pamoką: turinys be JavaScript | Pirmas ekranas matomas iškart | Priklausomybės nuo užkrovimo animacijos |
+| [PDA](https://pda.archi/en) | SOTD 2026-12-05, 7,30 | Projektai kaip eilutės su vieta ir plona linija | Ramų projekto aprašą | Paskirtis ir medžiagos projekto puslapyje | Šviesaus teksto ant šviesaus fono |
+| [Floema](https://www.floema.com/en) | SOTD 2026-05-13, SOTM, 7,65 | Baldas parodytas vietoje, kuriai skirtas | Kontekstą, o ne katalogo foną | Nuotraukos tikrose patalpose | Ilgo tuščio ekrano pradžioje |
+| [Noho](https://noho.ink/) | SOTD 2026-09-18, 7,34 | Antraštė kairėje, dešinėje nuotraukų mozaika; H1 aiškiai sako, ką gamina | Tiesų sakinį antraštėje | „Stalai, spintos ir virtuvės pagal jūsų namų matmenis“ | Spalvotos studijos nuotraukų |
+| [Props](https://props.studiolumio.com/) | SOTD 2023-05-16, 7,58 | Milžiniškas pavadinimas, vienas gaminys po juo | Šrifto mastelį | Plataus šrifto antraštės | Pavadinimo vietoj pasiūlymo |
+| [Stopka](https://stopka.cz/) | SOTD 2014-07-09, 7,26 (svetainė atnaujinta) | Realizacijos ir žurnalas skirtingo dydžio stulpeliais, CTA meniu | Nelygų redakcinį ritmą | Projektų galerijos išdėstymas | Tamsaus fono ir susiliejusių nuotraukų |
+| [LPAS](https://lpas.com/) | SOTD 2026-10-10, 7,24 | Nuotraukos kaip persidengiančios plokštės, spalva iš medžiagos | Plokščių sluoksnius | Fronto ir nuotraukos santykis pradžioje | Žodžių įžangos prieš turinį |
+| [Dwell](https://dwell.au/) | SOTD 2026-12-19, 7,32 | Žodžiai išdėstyti aplink vaizdą | Drąsų mastelį | Antraštės plotis | Pasakojimo tuščiame tamsiame ekrane |
+| [Era Residence](https://www.era-residence.com/) | SOTD 2026-08-31, SOTM, 7,61 | Tamsus bordo ir viena nuotrauka | Vieną sodrią spalvą | Bordo kaip „fronto“ medžiaga | Įžangos ekrano ir dekoratyvaus rašto |
+| [Son Daven](https://sondaven.com/en) | SOTD 2026-06-05, SOTM, 7,62 | Labai platus antraštės šriftas | Platų raštą kaip charakterį | Mona Sans 118 % pločio | Tekstūruotų raidžių ir 3D turo |
+| [Woodwrights](https://woodwrights.co.nz/) | HM 2026-10-03 | Stalas per visą ekraną, rievės ir kraštas iš arti | Baldą kaip pagrindinį vaizdą | Pirmas kadras – stalviršis, o ne kambarys | Pavadinimo ant margos nuotraukos, iššokančio lango |
+| [Lujo](https://lujoliving.com/) | HM 2026-10-01 | Trumpas teiginys ir keturios detalės | Detalių kadrus | Sujungimai projektų puslapiuose | Pavėluotai atsirandančio vaizdo |
+| [Mara](https://marasrl.it/en/) | HM 2026-04-23 | Spalvotas linoleumo stalviršis, meniu kableliais | Baldinio linoleumo spalvą | Iš čia kilo bordo tonas | Slinkties per visą ekraną |
+| [Massproductions](https://www.massproductions.se/) | HM 2025-12-20 | Du gaminiai greta per visą plotį | Porinį palyginimą | Dviejų medienos pavyzdžių palyginimas | Dviejų langų vienu metu |
+| [For Living](https://www.for-living.it/) | HM 2026-07-12 | Vienas mygtukas „Start a project“ | Vieną aiškų veiksmą | „Pateikti užklausą“ visur tas pats | Poetinių frazių be fakto |
+| [Blå Station](https://blastation.com/) | HM 2026-07-02 | Meniu „Tools & downloads“ | Įrankius meniu lygyje | Konfigūratorius pagrindiniame meniu | Tuščių vietų, kol kraunasi |
+| [Van Praet](https://vanpraet.be/) | HM 2026-06-18 | Grupių mygtukai pradžioje, bordo akcentas | Greitą grupės pasirinkimą | Bėgelis su penkiomis baldų grupėmis | Iššokančio lango ant antraštės |
+| [Refactory](https://myrefactory.com/) | HM 2026-10-29 | Pasakojimas apie medžiagą | Medžiaga kaip tema | Skiltis „Kas yra po paviršiumi“ | Ilgos slinkties istorijos ir WebGL |
+| [Case Furniture](https://casefurniture.com/) | HM 2021-07-29 | Gaminys ant tylaus fono, medienos tonai prie kortelės, kaina | Kainą ir medieną kartu | Konfigūratoriaus kaina šalia brėžinio | Parduotuvės karuselių |
+| [Wiemer](https://www.wiemer.store/) | HM 2026-10-07 | Antraštė persidengia su baldu, šalia „kodėl“ | Trumpą paaiškinimą šalia gaminio | „Kaip tokį baldą gamintume“ | Teksto ant nuotraukos |
+| [Format](https://format.furniture/) | HM 2022-07-26 | Po projektu – medžiagų spalvų juostelė | Medžiagas prie projekto | Medžiagos nurodytos kiekvienoje kortelėje | Krovimo ekrano ir lipnaus geltono mygtuko |
+| [Studio Plato](https://www.studioplato.co/) | HM 2026-11-14 | Viena nuotrauka, vienas projektas, „View project“ | Nuotrauką be pertekliaus | Projekto viršelis per visą aukštį | Automatinės skaidrių kaitos |
+| [Still / Form](https://stillform.homes/) | HM 2026-11-01 | Didelė nuotrauka, tada vienas sakinys | Pauzę tarp vaizdų | Tarpai tarp skilčių 72–144 px | Kreminio fono ir plono serifo |
+| [Montarville](https://montarville.ca/) | HM 2026-10-16 | „Vous êtes…“: kelias pagal lankytoją | Kelią pagal poreikį | Užklausa atsineša kontekstą iš puslapio | Tamsių kortelių |
 
 - Competitor scores (evaluation.md, preliminarūs: be pirkimo pabaigos ir Lighthouse): WoodQ 36/52, EJ Furniture 33/52, Dutch Studio 34/52, Taurų baldai 30/52.
 - Market does well: aiškus „pagal užsakymą“, geros gaminių nuotraukos, telefonas matomas.
@@ -73,11 +101,11 @@
 ### Research → decisions
 | Finding (S#; verified / assumption) | Applied to | Decision in this design |
 |---|---|---|
-| A1 House of Corto nuotraukas atidengia vienspalvėmis plokštėmis (verified) | composition | Plokštė tampa tikru stumdomu frontu: ji neša antraštę ir CTA, o nuslinkusi atidengia kitą baldų grupę |
-| S3, S5, S10 kreminis fonas ir ruda (verified) | colour | Šaltas šviesiai pilkas fonas ir vienas sodrus bordo „fronto“ tonas; šilumą suteikia tik mediena nuotraukose |
+| https://www.houseofcorto.com nuotraukas atidengia vienspalvėmis plokštėmis (verified) | composition | Plokštė tampa tikru stumdomu frontu: ji neša antraštę ir CTA, o nuslinkusi atidengia kitą baldų grupę |
+| S3, S5, S10 kreminis fonas ir ruda; Mara, Era ir Van Praet sodri viena spalva (verified) | colour | Šaltas šviesiai pilkas fonas ir vienas sodrus bordo „fronto“ tonas; šilumą suteikia tik mediena nuotraukose |
 | S3, S5, S6, S9 kontrastingas serifas; S16 šriftas kaip tapatybė (verified) | type | Vienas platus groteskas Mona Sans (plotis 118 %): žemas ir platus kaip stalviršis |
 | S11, S12, S17 konfigūratorius iškart pasiekiamas; S6 „Mano projektas“ (verified) | functions | Konfigūratorius pagrindiniame meniu, stalo ilgio įrankis pradžioje, vienas „Mano projektas“ viskam |
-| A2 Santal, A3 PDA ir A4 Floema lėtame tinkle kelias sekundes rodo tuščią ekraną (verified) | motion | Pirmas ekranas matomas be JavaScript, jokio užkrovimo ekrano; juda tik tai, ką paspaudžia lankytojas |
+| https://santalarch.com, https://pda.archi ir https://www.floema.com lėtame tinkle kelias sekundes rodo tuščią ekraną (verified) | motion | Pirmas ekranas matomas be JavaScript, jokio užkrovimo ekrano; juda tik tai, ką paspaudžia lankytojas |
 
 ## Trys kryptys
 | | A. Stumdomas frontas | B. Brėžinys 1:20 | C. Lenta |

@@ -303,6 +303,7 @@ writeFileSync('docs/styles.css', readFileSync('src/styles.css', 'utf8').replace(
 writeFileSync('docs/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect width="34" height="34" rx="4" fill="#4a1d24"/><path d="M16 7h11v20H16" fill="none" stroke="#f1ece6" stroke-width="2"/><path d="M7 6h12.500v8a3 3 0 0 0 0 6v8H7z" fill="#f1ece6"/></svg>');
 writeFileSync('docs/.nojekyll', '');
 writeFileSync('docs/robots.txt', SITE.url ? `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n` : 'User-agent: *\nAllow: /\n');
+if (!SITE.url) rmSync('docs/sitemap.xml', { force: true });
 if (SITE.url) writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p !== 'mano-projektas.html').map(p => `<url><loc>${SITE.url}/${p === 'index.html' ? '' : p}</loc></url>`).join('\n')}\n</urlset>\n`);
 if (existsSync('src/api')) { mkdirSync('docs/api', { recursive: true }); // PHP leidžiamų reikšmių sąrašai paimami iš tų pačių duomenų
   const php = o => '[' + Object.entries(o).map(([k, v]) => `'${k}' => '${v}'`).join(', ') + ']';
