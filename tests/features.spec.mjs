@@ -41,7 +41,7 @@ test.describe('nuotraukos ir projektai @gallery', () => {
     await page.goto('projektai/istraukiamas-stalas.html'); const z = page.locator('[data-zoom="0"]'); await z.click(); const d = page.locator('.lb'); await expect(d).toBeVisible(); await expect(d.locator('p')).toContainText('1 iš 3'); await page.keyboard.press('ArrowRight'); await expect(d.locator('p')).toContainText('2 iš 3'); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); await expect(d.locator('p')).toContainText('3 iš 3');
     expect(await d.locator('img').evaluate(async i => { await i.decode(); return i.naturalWidth; })).toBeGreaterThan(700); await page.keyboard.press('Escape'); await expect(d).toBeHidden(); await expect(z).toBeFocused();
   });
-  test('iš galerijos į projektą ir į užklausą su kontekstu', async ({ page }) => { await page.goto('projektai.html'); await page.getByRole('link', { name: 'Drabužinė su suolais' }).click(); await expect(page.locator('h1')).toHaveText('Drabužinė su suolais'); await page.getByRole('link', { name: 'Noriu panašaus' }).click(); await expect(page.getByTestId('summary')).toContainText('Drabužinė su suolais'); await expect(page.locator('[name="tipai"][value="spintos"]')).toBeChecked(); });
+  test('iš galerijos į projektą ir į užklausą su kontekstu', async ({ page }) => { await page.goto('projektai.html'); await page.getByRole('link', { name: 'Drabužinė su suolais' }).click(); await expect(page.locator('h1')).toHaveText('Drabužinė su suolais'); await page.getByRole('link', { name: 'Noriu panašaus' }).click(); await expect(page.getByTestId('summary')).toContainText('Drabužinė su suolais'); await expect(page.locator('[name="tipai[]"][value="spintos"]')).toBeChecked(); });
 });
 
 test.describe('mediena @wood', () => {

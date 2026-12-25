@@ -254,7 +254,7 @@ pages.push(page({
   body: r => `<div class="uz"><div class="uz-s"><h1>Papasakokite, ko reikia</h1><p class="lead">Privalomi tik jūsų vardas ir vienas kontaktas. Visa kita padeda greičiau paskaičiuoti, bet gali palaukti.</p><div data-summary data-testid="summary"></div><p class="alt">Paprasčiau paskambinti? <a href="tel:${SITE.phoneHref}">${SITE.phone}</a>, <span style="white-space:nowrap">${SITE.hours}</span></p></div>
 <form class="frm" novalidate data-form data-testid="contact-form">
   <p class="demo-n" data-demo hidden><strong>Demonstracinė forma.</strong> Siuntimas dar neprijungtas, todėl užklausa niekam nebus išsiųsta.</p>
-  <fieldset><legend>Kokio baldo reikia? <span>(neprivaloma, galima kelis)</span></legend><div class="opts" data-types>${CATEGORIES.map(c => `<label><input type="checkbox" name="tipai" value="${c.id}"><span>${c.nav}</span></label>`).join('')}<label><input type="checkbox" name="tipai" value="kita"><span>Kita</span></label></div><div class="opts sub" data-sub hidden></div></fieldset>
+  <fieldset><legend>Kokio baldo reikia? <span>(neprivaloma, galima kelis)</span></legend><div class="opts" data-types>${CATEGORIES.map(c => `<label><input type="checkbox" name="tipai[]" value="${c.id}"><span>${c.nav}</span></label>`).join('')}<label><input type="checkbox" name="tipai[]" value="kita"><span>Kita</span></label></div><div class="opts sub" data-sub hidden></div></fieldset>
   ${field('matmenys', 'Apytiksliai matmenys <span>(neprivaloma)</span>', '<input id="matmenys" name="matmenys" maxlength="200" aria-describedby="matmenys-h">', 'Pvz., niša 240 cm pločio, 265 cm aukščio')}
   ${field('biudzetas', 'Biudžetas <span>(neprivaloma)</span>', '<select id="biudzetas" name="biudzetas"><option value="">Dar nežinau</option><option value="iki-1000">Iki 1 000 €</option><option value="1000-3000">1 000–3 000 €</option><option value="3000-7000">3 000–7 000 €</option><option value="virs-7000">Daugiau nei 7 000 €</option></select>')}
   ${field('zinute', 'Ką dar turėtume žinoti? <span>(neprivaloma)</span>', '<textarea id="zinute" name="zinute" rows="5" maxlength="3000"></textarea>')}
@@ -297,6 +297,9 @@ writeFileSync('docs/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewB
 writeFileSync('docs/.nojekyll', '');
 writeFileSync('docs/robots.txt', SITE.url ? `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n` : 'User-agent: *\nAllow: /\n');
 if (SITE.url) writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => p !== 'mano-projektas.html').map(p => `<url><loc>${SITE.url}/${p === 'index.html' ? '' : p}</loc></url>`).join('\n')}\n</urlset>\n`);
-if (existsSync('src/api')) { mkdirSync('docs/api', { recursive: true }); for (const f of readdirSync('src/api')) copyFileSync(`src/api/${f}`, `docs/api/${f}`); }
+if (existsSync('src/api')) { mkdirSync('docs/api', { recursive: true }); // PHP leidžiamų reikšmių sąrašai paimami iš tų pačių duomenų
+  const php = o => '[' + Object.entries(o).map(([k, v]) => `'${k}' => '${v}'`).join(', ') + ']';
+  const src = readFileSync('src/api/uzklausa.php', 'utf8').replace('@@TYPES@@', php({ ...Object.fromEntries(CATEGORIES.map(c => [c.id, c.nav])), kita: 'Kita' })).replace('@@DETAILS@@', php(Object.fromEntries(CATEGORIES.flatMap(c => c.types.map(([k, t]) => [`${c.id}:${k}`, t])))));
+  writeFileSync('docs/api/uzklausa.php', src); if (existsSync('src/api/.user.ini')) copyFileSync('src/api/.user.ini', 'docs/api/.user.ini'); }
 writeFileSync('src/pages.json', JSON.stringify(pages.map(p => (p === 'index.html' ? '' : p))));
 console.log(`${pages.length + 1} puslapiai → docs/`);
