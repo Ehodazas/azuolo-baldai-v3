@@ -284,6 +284,9 @@ const priv = readFileSync('src/privatumas.html', 'utf8');
 pages.push(page({ path: 'privatumas.html', title: 'Privatumo politika | Ąžuolo Baldai', desc: 'Kaip tvarkomi užklausos formoje pateikti duomenys ir kas saugoma jūsų naršyklėje.', body: `<div class="ph ph-s"><h1>Privatumo politika</h1></div><div class="prose">${priv}</div>`, noCta: true }));
 page({ path: '404.html', title: 'Puslapis nerastas | Ąžuolo Baldai', desc: 'Tokio puslapio nėra.', noCta: true, body: `<div class="ph nf"><h1>Už šių durų nieko nėra</h1><p>Puslapis perkeltas arba nuorodoje yra klaida.</p><div class="acts"><a class="btn" href="index.html">Į pradžią</a><a class="tl" href="projektai.html">Žiūrėti projektus</a></div></div>` });
 
+// 404 rodomas bet kuriuo adresu, todėl jo nuorodoms reikia svetainės aplanko (GitHub Pages: /azuolo-baldai-v3/)
+const BASE = process.env.BASE_PATH || '/azuolo-baldai-v3/';
+writeFileSync('docs/404.html', readFileSync('docs/404.html', 'utf8').replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<base href="${BASE}">`));
 /* ---------- Failai ---------- */
 // Lengvas JS sutraukimas: pašalinamos tik ištisinės komentarų eilutės ir įtraukos
 const slim = t => t.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
